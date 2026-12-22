@@ -121,9 +121,8 @@ erDiagram
 ```bash
 git clone https://github.com/LorieL06/loriel-helpdesk.git
 cd loriel-helpdesk
-cp .env.example .env          # set POSTGRES_PASSWORD and JWT_ACCESS_SECRET
+cp .env.example .env
 docker compose up --build -d
-# create demo users (local demo only)
 docker compose exec -e ALLOW_DEMO_SEED=true api node dist/db/seed.js
 ```
 
@@ -141,11 +140,11 @@ Requirements: Node.js 22+ and a PostgreSQL 16 database.
 
 ```bash
 npm ci
-cp api/.env.example api/.env  # edit DATABASE_URL and JWT_ACCESS_SECRET; COOKIE_SECURE=false for plain http
-npm run migrate:dev -w api    # create tables
-npm run seed:dev -w api       # demo users + sample tickets
-npm run dev:api               # API on http://localhost:3000
-npm run dev:web               # web on http://localhost:5173 (proxies /api to the API)
+cp api/.env.example api/.env
+npm run migrate:dev -w api
+npm run seed:dev -w api
+npm run dev:api
+npm run dev:web
 ```
 
 ### Demo accounts (local demo only)
@@ -208,12 +207,11 @@ More details: [SECURITY.md](SECURITY.md).
 ## Testing
 
 ```bash
-npm test                 # API (pg-mem, no Docker needed) + web tests
-npm run lint             # ESLint
-npm run typecheck        # tsc --noEmit in both workspaces
-npm run build            # compile API, build web
+npm test
+npm run lint
+npm run typecheck
+npm run build
 
-# API tests against a real PostgreSQL (what CI does):
 TEST_DATABASE_URL=postgres://user:pass@localhost:5432/helpdesk_test npm test -w api
 ```
 
