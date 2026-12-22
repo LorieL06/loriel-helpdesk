@@ -1,4 +1,3 @@
--- Users of the helpdesk. Roles control what each user may see and do.
 CREATE TABLE users (
   id            SERIAL PRIMARY KEY,
   email         TEXT NOT NULL UNIQUE,
@@ -10,7 +9,6 @@ CREATE TABLE users (
   updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Support tickets opened by users and worked on by technicians.
 CREATE TABLE tickets (
   id          SERIAL PRIMARY KEY,
   title       TEXT NOT NULL,
@@ -41,7 +39,6 @@ CREATE TABLE ticket_comments (
 
 CREATE INDEX idx_ticket_comments_ticket ON ticket_comments (ticket_id);
 
--- Append-only record of every state change (who, what, when, from where).
 CREATE TABLE audit_log (
   id          SERIAL PRIMARY KEY,
   actor_id    INTEGER REFERENCES users(id),
@@ -56,9 +53,6 @@ CREATE TABLE audit_log (
 
 CREATE INDEX idx_audit_log_entity ON audit_log (entity_type, entity_id);
 
--- Refresh tokens are stored only as SHA-256 hashes. A "family" groups all
--- tokens produced by rotation from one login, so reuse of an old token can
--- revoke the whole chain.
 CREATE TABLE refresh_tokens (
   id          SERIAL PRIMARY KEY,
   user_id     INTEGER NOT NULL REFERENCES users(id),

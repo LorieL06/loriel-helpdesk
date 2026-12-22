@@ -129,6 +129,12 @@ docker compose exec -e ALLOW_DEMO_SEED=true api node dist/db/seed.js
 
 Open <http://localhost:8080>.
 
+To generate a secret:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
+
 ### Option B: without Docker
 
 Requirements: Node.js 22+ and a PostgreSQL 16 database.
