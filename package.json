@@ -1,0 +1,31 @@
+{
+  "name": "loriel-helpdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IT helpdesk ticketing system: React + TypeScript frontend, Node.js + Express + PostgreSQL API.",
+  "license": "MIT",
+  "author": "Bora Doğan (LorieL)",
+  "type": "module",
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces",
+    "build": "npm run build --workspaces"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "typescript-eslint": "^8.77.0"
+  }
+}
