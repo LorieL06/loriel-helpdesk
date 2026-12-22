@@ -101,7 +101,6 @@ describe('POST /api/auth/refresh (rotation)', () => {
     expect(rotated).toBeDefined();
     expect(rotated).not.toBe(first.refreshToken);
 
-    // the new refresh token works too
     const again = await refresh(rotated!);
     expect(again.status).toBe(200);
     expect(await auditActions(ctx.db)).toContain('auth.refresh');
@@ -111,12 +110,10 @@ describe('POST /api/auth/refresh (rotation)', () => {
     const { refreshToken: original } = await login(ctx.app, user.email);
     const rotated = getRefreshCookie(await refresh(original!))!;
 
-    // Attacker replays the old (already rotated) token.
     const reuse = await refresh(original!);
     expect(reuse.status).toBe(401);
     expect(reuse.body.error.message).toMatch(/reuse detected/i);
 
-    // The legitimate, newer token is revoked as well.
     expect((await refresh(rotated)).status).toBe(401);
     expect(await auditActions(ctx.db)).toContain('auth.refresh_reuse_detected');
   });

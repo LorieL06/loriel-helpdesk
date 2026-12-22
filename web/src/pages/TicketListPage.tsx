@@ -17,7 +17,6 @@ export function TicketListPage() {
   const [result, setResult] = useState<Paginated<Ticket> | null>(null);
   const [error, setError] = useState<unknown>(null);
 
-  // Filters live in the URL so a filtered view can be bookmarked or shared.
   const filters: Filters = {
     status: (params.get('status') as TicketStatus | null) ?? undefined,
     priority: (params.get('priority') as TicketPriority | null) ?? undefined,

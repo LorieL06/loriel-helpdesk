@@ -1,6 +1,5 @@
 import { ApiError } from '../api/client';
 
-/** Shows an API error (and field errors, if any) in an accessible alert. */
 export function ErrorMessage({ error }: { error: unknown }) {
   if (!error) return null;
   const message = error instanceof Error ? error.message : 'Something went wrong';

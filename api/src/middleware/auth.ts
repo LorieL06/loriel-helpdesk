@@ -6,11 +6,6 @@ import type { Role } from '../types.js';
 
 type UserRow = { id: number; email: string; full_name: string; role: Role; is_active: boolean };
 
-/**
- * Checks the `Authorization: Bearer <jwt>` header. The user is re-loaded from
- * the database on every request, so a deactivated user or a changed role takes
- * effect immediately instead of waiting for the token to expire.
- */
 export function authenticate(db: Database, secret: string) {
   return async (req: Request, _res: Response, next: NextFunction) => {
     const header = req.get('authorization') ?? '';
@@ -37,7 +32,6 @@ export function authenticate(db: Database, secret: string) {
   };
 }
 
-/** Role-based access control: allow the request only for the listed roles. */
 export function requireRole(...roles: Role[]) {
   return (req: Request, _res: Response, next: NextFunction) => {
     if (!req.user) throw unauthorized();

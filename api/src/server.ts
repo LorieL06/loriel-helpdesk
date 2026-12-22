@@ -11,7 +11,6 @@ const server = app.listen(config.port, () => {
   logger.info({ port: config.port, env: config.nodeEnv }, 'API listening');
 });
 
-// Graceful shutdown so Docker stops the container cleanly.
 const shutdown = (signal: string) => {
   logger.info({ signal }, 'Shutting down');
   server.close(() => {

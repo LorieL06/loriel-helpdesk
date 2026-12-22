@@ -15,7 +15,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [status, setStatus] = useState<AuthState['status']>('loading');
 
-  // On first load, try to restore the session from the refresh cookie.
   useEffect(() => {
     let cancelled = false;
     setSessionExpiredHandler(() => {
