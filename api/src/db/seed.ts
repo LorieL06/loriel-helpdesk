@@ -3,12 +3,6 @@ import { hashPassword } from '../lib/password.js';
 import { createPool } from './pool.js';
 import { runMigrations } from './migrate.js';
 
-/**
- * Creates demo users and a few tickets for LOCAL DEMOS ONLY.
- * The passwords below are public (they are in the README) and must never be
- * used on a real deployment. In production mode the script refuses to run
- * unless ALLOW_DEMO_SEED=true is set explicitly (for the Docker demo).
- */
 const DEMO_USERS = [
   { email: 'admin@helpdesk.local', fullName: 'Ayşe Admin', role: 'admin', password: 'Demo-Admin-2026!' },
   { email: 'tech@helpdesk.local', fullName: 'Mehmet Teknisyen', role: 'technician', password: 'Demo-Tech-2026!' },

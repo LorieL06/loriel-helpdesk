@@ -1,10 +1,5 @@
 import { z } from 'zod';
 
-/**
- * All runtime configuration comes from environment variables and is
- * validated once at startup. If anything is missing or invalid the
- * process refuses to start instead of running with unsafe defaults.
- */
 const booleanFromEnv = z
   .enum(['true', 'false', '1', '0'])
   .transform((v) => v === 'true' || v === '1');

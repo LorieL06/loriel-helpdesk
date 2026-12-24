@@ -110,7 +110,6 @@ describe('user administration', () => {
   it('a role change takes effect immediately, even with an old token', async () => {
     const promote = await as('admin').patch(`/api/users/${bob.id}`).send({ role: 'technician' });
     expect(promote.status).toBe(200);
-    // bob's existing token still says role=user, but the server re-reads the role.
     expect((await as('bob').get('/api/users/assignable')).status).toBe(200);
   });
 

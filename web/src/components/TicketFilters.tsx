@@ -5,7 +5,7 @@ import { PRIORITY_LABELS, STATUS_LABELS } from '../lib/format';
 export type Filters = {
   status?: TicketStatus;
   priority?: TicketPriority;
-  assignee?: string; // "me" | "unassigned"
+  assignee?: string;
   search?: string;
 };
 

@@ -6,7 +6,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    // Same-origin in development: the browser talks to Vite, Vite forwards /api.
     proxy: { '/api': 'http://localhost:3000' },
   },
   build: { sourcemap: false },

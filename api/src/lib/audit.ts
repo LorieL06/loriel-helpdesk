@@ -9,10 +9,6 @@ export type AuditEntry = {
   details?: Record<string, unknown>;
 };
 
-/**
- * Writes one row to audit_log. Pass the transaction client when the change
- * itself runs in a transaction so both are committed (or rolled back) together.
- */
 export async function writeAudit(db: Queryable, req: Request, entry: AuditEntry): Promise<void> {
   await db.query(
     `INSERT INTO audit_log (actor_id, action, entity_type, entity_id, details, ip_address, request_id)

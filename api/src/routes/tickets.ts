@@ -46,10 +46,6 @@ const toTicket = (r: TicketRow) => ({
 
 const isStaff = (u: AuthUser) => u.role === 'technician' || u.role === 'admin';
 
-/**
- * Loads a ticket the current user is allowed to see. Regular users get a
- * 404 (not 403) for other people's tickets so IDs cannot be probed (IDOR).
- */
 async function loadVisibleTicket(db: Queryable, user: AuthUser, id: number): Promise<TicketRow> {
   const { rows } = await db.query<TicketRow>(`${TICKET_SELECT} WHERE t.id = $1`, [id]);
   const ticket = rows[0];
@@ -60,13 +56,10 @@ async function loadVisibleTicket(db: Queryable, user: AuthUser, id: number): Pro
 export function ticketsRouter(db: Database): Router {
   const router = Router();
 
-  // GET /api/tickets?status=&priority=&assignee=&search=&page=&pageSize=
   router.get('/', async (req: Request, res: Response) => {
     const user = req.user!;
     const q = parse(ticketListQuery, req.query);
 
-    // Build the WHERE clause from fixed fragments; values always go through
-    // numbered parameters, never string concatenation.
     const where: string[] = [];
     const params: unknown[] = [];
     const add = (fragment: string, value: unknown) => {
@@ -122,7 +115,6 @@ export function ticketsRouter(db: Database): Router {
     res.status(201).json({ ticket: toTicket(await loadVisibleTicket(db, user, id)) });
   });
 
-  // Ticket detail with comments and a status timeline built from audit_log.
   router.get('/:id', async (req: Request, res: Response) => {
     const user = req.user!;
     const { id } = parse(idParam, req.params);
@@ -174,14 +166,12 @@ export function ticketsRouter(db: Database): Router {
     });
   });
 
-  // Technician/admin actions: change status, priority, assignee.
   router.patch('/:id', requireRole('technician', 'admin'), async (req: Request, res: Response) => {
     const user = req.user!;
     const { id } = parse(idParam, req.params);
     const body = parse(updateTicketBody, req.body);
 
     if (body.assigneeId !== undefined && body.assigneeId !== null) {
-      // Technicians may only take a ticket themselves; admins may assign any staff member.
       if (user.role === 'technician' && body.assigneeId !== user.id) {
         throw forbidden('Technicians can only assign tickets to themselves');
       }

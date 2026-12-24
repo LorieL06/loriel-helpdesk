@@ -29,7 +29,7 @@ describe('ticket lifecycle', () => {
       .send({ title: '  Printer jam on 2nd floor  ', description: 'Paper stuck', category: 'hardware', priority: 'high' });
     expect(res.status).toBe(201);
     expect(res.body.ticket).toMatchObject({
-      title: 'Printer jam on 2nd floor', // trimmed by validation
+      title: 'Printer jam on 2nd floor',
       status: 'open',
       priority: 'high',
       category: 'hardware',
@@ -96,7 +96,6 @@ describe('ticket lifecycle', () => {
       status: { from: 'open', to: 'in_progress' },
       assigneeId: { from: null, to: tech.id },
     });
-    // the timeline is for users, so it must not expose IPs
     expect(JSON.stringify(res.body.timeline)).not.toMatch(/ip_?address/i);
   });
 

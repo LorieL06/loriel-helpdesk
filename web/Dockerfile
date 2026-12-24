@@ -1,7 +1,5 @@
 # syntax=docker/dockerfile:1
-# Build context: repository root.
 
-# 1) Build the static React app
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -11,7 +9,6 @@ RUN npm ci --workspace web
 COPY web/ web/
 RUN npm run build --workspace web
 
-# 2) Serve it with nginx as a non-root user (listens on 8080)
 FROM nginxinc/nginx-unprivileged:1.30-alpine AS runtime
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/web/dist /usr/share/nginx/html

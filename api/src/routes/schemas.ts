@@ -12,7 +12,6 @@ export const ticketListQuery = z.object({
   ...pagination,
   status: z.enum(TICKET_STATUSES).optional(),
   priority: z.enum(TICKET_PRIORITIES).optional(),
-  // "me", "unassigned" or a numeric user id
   assignee: z
     .union([z.literal('me'), z.literal('unassigned'), z.coerce.number().int().positive()])
     .optional(),

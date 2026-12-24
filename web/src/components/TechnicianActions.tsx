@@ -6,7 +6,6 @@ import { ErrorMessage } from './ErrorMessage';
 
 type Props = { ticket: Ticket; currentUser: User; onUpdated: (ticket: Ticket) => void };
 
-/** Status / priority / assignee controls shown to technicians and admins. */
 export function TechnicianActions({ ticket, currentUser, onUpdated }: Props) {
   const [status, setStatus] = useState<TicketStatus>(ticket.status);
   const [priority, setPriority] = useState<TicketPriority>(ticket.priority);

@@ -7,7 +7,6 @@ const AUDIENCE = 'loriel-helpdesk-web';
 
 export type AccessTokenClaims = { sub: string; role: Role };
 
-/** Short-lived JWT (HS256) sent by the browser in the Authorization header. */
 export async function signAccessToken(
   user: { id: number; role: Role },
   secret: string,
@@ -36,7 +35,6 @@ export async function verifyAccessToken(token: string, secret: string): Promise<
   return { sub: payload.sub, role: payload.role as Role };
 }
 
-/** Opaque random refresh token. Only its hash is stored in the database. */
 export function generateRefreshToken(): string {
   return randomBytes(32).toString('base64url');
 }

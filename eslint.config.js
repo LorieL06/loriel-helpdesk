@@ -30,7 +30,6 @@ export default tseslint.config(
     plugins: { 'react-hooks': reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      // Security: never render raw HTML from data.
       'no-restricted-syntax': [
         'error',
         {

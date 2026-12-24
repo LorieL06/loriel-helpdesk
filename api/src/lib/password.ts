@@ -1,6 +1,5 @@
 import argon2 from 'argon2';
 
-// argon2id with OWASP-recommended parameters (19 MiB memory, 2 iterations).
 const OPTIONS = {
   type: argon2.argon2id,
   memoryCost: 19_456,
@@ -20,10 +19,6 @@ export async function verifyPassword(hash: string, plain: string): Promise<boole
   }
 }
 
-/**
- * A valid hash of a random value. Used when the email is unknown so login
- * takes about the same time either way (prevents user enumeration by timing).
- */
 let dummyHash: Promise<string> | undefined;
 export function getDummyHash(): Promise<string> {
   dummyHash ??= hashPassword(`dummy-${Math.random()}`);

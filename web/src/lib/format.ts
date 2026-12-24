@@ -37,7 +37,6 @@ export function formatDate(iso: string): string {
 type Change = { from: unknown; to: unknown };
 const isChange = (v: unknown): v is Change => typeof v === 'object' && v !== null && 'to' in v;
 
-/** Turns an audit_log event into short human-readable lines for the timeline. */
 export function describeTimelineEvent(event: TimelineEvent): string[] {
   if (event.action === 'ticket.created') return ['Ticket opened'];
   if (event.action !== 'ticket.updated') return [event.action];

@@ -10,5 +10,4 @@ export type TicketPriority = (typeof TICKET_PRIORITIES)[number];
 export const TICKET_CATEGORIES = ['hardware', 'software', 'network', 'account', 'other'] as const;
 export type TicketCategory = (typeof TICKET_CATEGORIES)[number];
 
-/** The authenticated user attached to each request by the auth middleware. */
 export type AuthUser = { id: number; email: string; fullName: string; role: Role };
