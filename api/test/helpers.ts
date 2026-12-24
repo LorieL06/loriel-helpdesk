@@ -10,12 +10,6 @@ import { runMigrations } from '../src/db/migrate.js';
 import { hashPassword } from '../src/lib/password.js';
 import type { Role } from '../src/types.js';
 
-/**
- * Database for tests:
- *  - TEST_DATABASE_URL set (CI, or a local Postgres): a real PostgreSQL,
- *    schema dropped and re-created for each test file.
- *  - otherwise: pg-mem, an in-memory PostgreSQL emulation (no Docker needed).
- */
 async function createTestDb(): Promise<Database> {
   const url = process.env.TEST_DATABASE_URL;
   if (url) {
@@ -70,7 +64,6 @@ export async function setupTestApp(envOverrides: Record<string, string> = {}): P
   return { app, db, config, createUser, close: () => db.end() };
 }
 
-/** Pulls the refresh token value out of a Set-Cookie response header. */
 export function getRefreshCookie(res: request.Response): string | undefined {
   const raw = res.headers['set-cookie'] as unknown;
   const cookies: string[] = Array.isArray(raw) ? raw : typeof raw === 'string' ? [raw] : [];

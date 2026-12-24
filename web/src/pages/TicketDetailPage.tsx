@@ -19,7 +19,6 @@ export function TicketDetailPage() {
   const [commentError, setCommentError] = useState<unknown>(null);
   const [posting, setPosting] = useState(false);
 
-  // Bumping `version` re-fetches the ticket (after a comment or an update).
   const [version, setVersion] = useState(0);
   const reload = () => setVersion((v) => v + 1);
 
@@ -83,7 +82,6 @@ export function TicketDetailPage() {
         <div>
           <section className="card" aria-labelledby="desc-title">
             <h2 id="desc-title">Description</h2>
-            {/* Rendered as plain text: React escapes it, so user input cannot inject HTML. */}
             <p className="pre-wrap">{ticket.description}</p>
           </section>
 

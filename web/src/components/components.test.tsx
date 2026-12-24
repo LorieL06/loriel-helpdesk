@@ -16,7 +16,6 @@ describe('badges', () => {
     );
     expect(screen.getByText('In progress')).toBeInTheDocument();
     expect(screen.getByText('Critical')).toBeInTheDocument();
-    // screen readers also hear what the badge means
     expect(screen.getByText('Priority:', { exact: false })).toHaveClass('visually-hidden');
   });
 });

@@ -27,7 +27,6 @@ const publicUser = (u: DbUser) => ({ id: u.id, email: u.email, fullName: u.full_
 export function authRouter(db: Database, config: Config): Router {
   const router = Router();
 
-  // Brute-force protection for credential endpoints (per client IP).
   const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: config.authRateLimitMax,
@@ -37,10 +36,10 @@ export function authRouter(db: Database, config: Config): Router {
   });
 
   const cookieOptions = (): CookieOptions => ({
-    httpOnly: true, // not readable from JavaScript (XSS cannot steal it)
-    secure: config.cookieSecure, // HTTPS only
-    sameSite: 'strict', // never sent on cross-site requests (CSRF protection)
-    path: REFRESH_COOKIE_PATH, // only sent to /api/auth/*
+    httpOnly: true,
+    secure: config.cookieSecure,
+    sameSite: 'strict',
+    path: REFRESH_COOKIE_PATH,
     maxAge: config.refreshTokenTtlDays * 24 * 60 * 60 * 1000,
   });
 
@@ -49,7 +48,6 @@ export function authRouter(db: Database, config: Config): Router {
     res.clearCookie(REFRESH_COOKIE, opts);
   };
 
-  /** Creates a refresh token row (hash only) and sets the cookie. */
   async function issueRefreshToken(res: Response, userId: number, familyId: string) {
     const token = generateRefreshToken();
     const expiresAt = new Date(Date.now() + config.refreshTokenTtlDays * 24 * 60 * 60 * 1000);
@@ -71,8 +69,6 @@ export function authRouter(db: Database, config: Config): Router {
     );
     const user = rows[0];
 
-    // Always run one hash verification so response time does not reveal
-    // whether the email exists.
     const ok = user
       ? await verifyPassword(user.password_hash, password)
       : (await verifyPassword(await getDummyHash(), password), false);
@@ -119,9 +115,6 @@ export function authRouter(db: Database, config: Config): Router {
         row.family_id,
       ]);
 
-    // A token that was already rotated is being used again: it was probably
-    // stolen. Revoke the whole family so both the attacker and the victim
-    // have to log in again.
     if (row.revoked_at) {
       await revokeFamily();
       await writeAudit(db, req, {
@@ -141,13 +134,11 @@ export function authRouter(db: Database, config: Config): Router {
       throw unauthorized('Session expired');
     }
 
-    // Rotate: the old token becomes invalid, a new one is issued in the same family.
     const rotated = await db.query(
       'UPDATE refresh_tokens SET revoked_at = NOW() WHERE id = $1 AND revoked_at IS NULL RETURNING id',
       [row.token_id],
     );
     if (rotated.rowCount !== 1) {
-      // Lost a race with a parallel refresh using the same token.
       await revokeFamily();
       clearCookie(res);
       throw unauthorized('Refresh token reuse detected; please log in again');

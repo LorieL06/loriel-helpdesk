@@ -4,13 +4,8 @@ import { fileURLToPath } from 'node:url';
 import type { Database } from './pool.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-// Works both from src/db (tsx, tests) and dist/db (compiled build).
 export const MIGRATIONS_DIR = path.resolve(here, '..', '..', 'migrations');
 
-/**
- * Tiny migration runner: applies every `NNN_name.sql` file in order, once.
- * Applied file names are remembered in the `schema_migrations` table.
- */
 export async function runMigrations(db: Database, dir = MIGRATIONS_DIR): Promise<string[]> {
   await db.query(
     `CREATE TABLE IF NOT EXISTS schema_migrations (

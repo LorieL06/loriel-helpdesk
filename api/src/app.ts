@@ -18,7 +18,6 @@ export type AppDeps = { config: Config; db: Database; logger?: Logger };
 export function createLogger(config: Config): Logger {
   return pino({
     level: config.logLevel,
-    // Never write credentials or session cookies to the logs.
     redact: {
       paths: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'],
       censor: '[REDACTED]',
@@ -31,11 +30,8 @@ const REQUEST_ID_PATTERN = /^[A-Za-z0-9-]{8,64}$/;
 export function createApp({ config, db, logger = createLogger(config) }: AppDeps): Express {
   const app = express();
   app.disable('x-powered-by');
-  // Needed behind nginx so req.ip (rate limiting, audit log) is the real client IP.
   app.set('trust proxy', config.trustProxy);
 
-  // Structured JSON request logs with a request ID that is also returned to
-  // the client in X-Request-Id (handy when a user reports an error).
   app.use(
     pinoHttp({
       logger,
@@ -53,7 +49,6 @@ export function createApp({ config, db, logger = createLogger(config) }: AppDeps
   app.use(
     cors({
       origin: (origin, callback) => {
-        // Same-origin and non-browser requests have no Origin header.
         callback(null, !origin || config.corsOrigins.includes(origin));
       },
       credentials: true,
